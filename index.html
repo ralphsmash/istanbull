@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Istanbul Question</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f5f5f5;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 15px;
+    }
+
+    img {
+      width: 220px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+    }
+
+    button {
+      padding: 14px 34px;
+      font-size: 18px;
+      margin: 10px;
+      cursor: pointer;
+    }
+
+    #no {
+      position: absolute;
+    }
+
+    #message {
+      margin-top: 25px;
+      font-size: 22px;
+      color: #d63384;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Will you come to Istanbul?</h1>
+
+    <!-- Funny GIF -->
+    <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" alt="funny gif">
+
+    <div>
+      <button id="yes">Yes</button>
+      <button id="no">No</button>
+    </div>
+
+    <div id="message">This just made my day 🌸</div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const message = document.getElementById("message");
+
+    function moveNoButton() {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    // Desktop (mouse)
+    noBtn.addEventListener("mouseover", moveNoButton);
+
+    // Mobile (touch)
+    noBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    yesBtn.addEventListener("click", () => {
+      message.style.display = "block";
+      noBtn.style.display = "none";
+      yesBtn.style.display = "none";
+    });
+  </script>
+
+</body>
+</html>
